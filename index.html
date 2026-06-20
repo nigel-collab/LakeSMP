@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LakeSMP | Official Website</title>
+    
+    <!-- Browser Tab Icon (Favicon) Setup -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    
+    <style>
+    /*<![CDATA[*/
+        :root {
+            --bg-color: #06080c;
+            --card-bg: rgba(13, 17, 24, 0.75);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --accent-glow: rgba(88, 101, 242, 0.45);
+            
+            /* High-End Palette */
+            --accent-color: #5865F2;    /* Discord Purple */
+            --accent-hover: #4752c4;
+            --mc-green: #00ff66;        /* Neon Java Green */
+            --bedrock-orange: #ff7619;  /* Neon Bedrock Orange */
+            --vip-yellow: #ffcc00;      /* VIP Gold Default */
+            --elite-red: #ff3333;       /* Elite Crimson Red Default */
+            --text-color: #f3f4f6;
+            --text-muted: #8e9aa8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(88, 101, 242, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 102, 0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Premium Animated Hero Section */
+        header {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            background: linear-gradient(rgba(6, 8, 12, 0.1), var(--bg-color)), 
+                        radial-gradient(rgba(0,0,0,0.5), var(--bg-color)),
+                        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070') no-repeat center/cover;
+            background-attachment: fixed;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 70%, var(--bg-color));
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 5rem;
+            font-weight: 950;
+            margin-bottom: 16px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #ffffff 40%, #c4caff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(88, 101, 242, 0.35);
+            animation: floatingTitle 4s ease-in-out infinite alternate;
+        }
+
+        header p {
+            font-size: 1.35rem;
+            color: #e5e7eb;
+            max-width: 700px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+            opacity: 0.9;
+        }
+
+        @keyframes floatingTitle {
+            from { transform: translateY(0px); text-shadow: 0 0 30px rgba(88, 101, 242, 0.2); }
+            to { transform: translateY(-8px); text-shadow: 0 0 45px rgba(88, 101, 242, 0.5), 0 0 15px rgba(0, 255, 102, 0.3); }
+        }
+
+        /* Navigation Tabs System */
+        .nav-container {
+            max-width: 850px;
+            margin: -30px auto 40px auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .tab-menu {
+            display: flex;
+            background: rgba(10, 14, 22, 0.9);
+            padding: 8px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.5);
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        /* Core Layout Container */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto 80px auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tab Content Handling */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphic Live IP Container */
+        .ip-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 45px;
+            border: 1px solid var(--card-border);
+        }
+
+        .ip-box {
+            background: rgba(8, 10, 15, 0.7);
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+            border-top: 5px solid var(--mc-green);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ip-box.bedrock { border-top-color: var(--bedrock-orange); }
+
+        .ip-box:hover {
+            transform: translateY(-6px);
+            background: rgba(14, 18, 26, 0.85);
+        }
+
+        .ip-box.java:hover { box-shadow: 0 15px 35px rgba(0, 255, 102, 0.12); }
+        .ip-box.bedrock:hover { box-shadow: 0 15px 35px rgba(255, 118, 25, 0.12); }
+
+        /* Dynamic Status Indicator */
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--mc-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 102, 0.08);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .ip-box.bedrock .status-badge {
+            color: var(--bedrock-orange);
+            background: rgba(255, 118, 25, 0.08);
+        }
+        .status-pulse {
+            width: 7px;
+            height: 7px;
+            background-color: currentColor;
+            border-radius: 50%;
+            animation: pulseActive 1.8s infinite ease-in-out;
+        }
+        @keyframes pulseActive {
+            0% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.3; transform: scale(0.9); }
+        }
+
+        .ip-box h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .ip-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        /* High-fidelity Copy Inputs */
+        .ip-code {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 1.15rem;
+            color: #fff;
+            font-weight: 600;
+            background: #05070a;
+            padding: 14px 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .ip-code:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: #0b0e14;
+            transform: scale(1.01);
+        }
+
+        .ip-code::after {
+            content: 'COPY';
+            font-family: sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .ip-code:hover::after {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .ip-box .ip-code:last-child { margin-bottom: 0; }
+
+        /* Grid Architecture Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2.1fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .features-card, .sidebar-card, .about-card, .staff-tab-card, .store-tab-card, .vote-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 850;
+            margin-bottom: 30px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Modernized Feature Rows */
+        .feature-item {
+            background: rgba(255, 255, 255, 0.01);
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: all 0.3s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .feature-item:last-child { margin-bottom: 0; }
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.06);
+            transform: translateX(4px);
+        }
+
+        .feature-item h4 {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Premium Sidebar Component Architecture */
+        .sidebar-card {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .btn-discord, .btn-vote-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-color), #404eed);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 24px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        .btn-discord:hover, .btn-vote-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(88, 101, 242, 0.55);
+        }
+
+        .btn-vote-link {
+            background: linear-gradient(135deg, #00ff66, #00cb52);
+            color: #05070a;
+            font-weight: 800;
+            box-shadow: 0 6px 24px rgba(0, 255, 102, 0.25);
+            text-transform: uppercase;
+            max-width: 320px;
+            margin-top: 20px;
+        }
+
+        .btn-vote-link:hover {
+            box-shadow: 0 12px 30px rgba(0, 255, 102, 0.45);
+        }
+
+        /* Standalone Staff Grid Layout */
+        .staff-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .avatar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            background: rgba(5, 7, 10, 0.5);
+            padding: 30px 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-group:hover {
+            background: rgba(14, 18, 26, 0.6);
+            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: center;
+            background: #05070a;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .avatar-info h4 {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .avatar-info p {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* Dynamic Admin Action Controls Inside Staff and Store Interface Layer */
+        .admin-actions-container {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+            margin-top: 10px;
+            z-index: 5;
+        }
+        body.is-admin .admin-actions-container { display: flex; }
+
+        .action-sub-btn {
+            width: 100%;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .action-sub-btn.edit {
+            background: rgba(88, 101, 242, 0.1);
+            border-color: var(--accent-color);
+            color: #a4adff;
+        }
+        .action-sub-btn.edit:hover { background: var(--accent-color); color: #fff; }
+
+        .action-sub-btn.delete {
+            background: rgba(255, 51, 51, 0.1);
+            border-color: var(--elite-red);
+            color: #ff9494;
+        }
+        .action-sub-btn.delete:hover { background: var(--elite-red); color: #fff; }
+
+        /* About Us Layout Structure */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+        .about-hero-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #d1d5db;
+            margin-bottom: 30px;
+        }
+
+        /* High-End Store Layout Structure */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+
+        .store-card {
+            background: rgba(10, 12, 18, 0.8);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 340px;
+        }
+
+        .store-card:hover { transform: translateY(-10px); }
+
+        .rank-badge {
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .price-tag { margin-bottom: 30px; }
+        .price-amount { font-size: 2.8rem; font-weight: 900; color: #fff; line-height: 1; }
+        .price-currency { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 5px; letter-spacing: 0.5px; }
+
+        .btn-buy {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        .btn-buy:hover { transform: scale(1.02); filter: brightness(1.15); }
+
+        /* Integrated Inline Management Panel Configurations */
+        .admin-panel {
+            background: rgba(18, 24, 38, 0.5);
+            border: 1px solid rgba(88, 101, 242, 0.2);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 35px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        body.is-admin .admin-panel { display: block; }
+
+        .admin-management-blocks {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 1000px) { .admin-management-blocks { grid-template-columns: 1fr 1fr 1fr; } }
+
+        .sub-panel-box {
+            background: rgba(5, 7, 10, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .admin-input {
+            background: #080a0f;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            width: 100%;
+            transition: border 0.2s;
+        }
+        .admin-input:focus { border-color: var(--accent-color); }
+
+        /* File Upload Styling Blocks */
+        .file-upload-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #080a0f;
+            border: 1px dashed rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .file-upload-wrapper:hover {
+            border-color: var(--accent-color);
+            background: #0d111a;
+        }
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+        .file-upload-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-admin {
+            background: var(--accent-color);
+            color: white;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn-admin:hover { background: var(--accent-hover); }
+
+        .btn-logout {
+            background: rgba(255,51,51,0.1);
+            border: 1px solid var(--elite-red);
+            color: var(--elite-red);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            float: right;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover { background: var(--elite-red); color: #fff; }
+
+        /* Modal Portal Overlay Setup for Login Form */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 5, 8, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .login-overlay.open { opacity: 1; pointer-events: all; }
+
+        .login-card {
+            background: #0d1118;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 5px solid var(--accent-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+
+        .login-card h3 { font-size: 1.6rem; margin-bottom: 8px; color: #fff; }
+        .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+        .login-card .admin-input { width: 100%; margin-bottom: 16px; text-align: center; }
+
+        /* Toast Popup Notification System */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #fff;
+            color: #000;
+            font-weight: 800;
+            padding: 14px 32px;
+            border-radius: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255,255,255,0.2);
+            z-index: 100000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        footer {
+            text-align: center;
+            padding: 80px 20px 50px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            background: rgba(4, 5, 8, 0.4);
+            margin-top: 80px;
+        }
+    /*]]>*/
+    </style>
+</head>
+<body>
+
+    <!-- Header / Banner Section -->
+    <header>
+        <h1>LakeSMP</h1>
+        <p>Experience Minecraft the way it was meant to be played. An active community, lag-free gameplay, and endless competitive adventures await.</p>
+    </header>
+
+    <!-- Navigation Menu Tabs Layout Section -->
+    <div class="nav-container">
+        <nav class="tab-menu">
+            <button class="tab-btn active" onclick="switchTab('info')">Info</button>
+            <button class="tab-btn" onclick="switchTab('about')">About</button>
+            <button class="tab-btn" onclick="switchTab('vote')">Vote</button>
+            <button class="tab-btn" onclick="switchTab('store')">Store</button>
+            <button class="tab-btn" onclick="switchTab('staff')">Staff</button>
+        </nav>
+    </div>
+
+    <!-- Master Container Element Structure Layer -->
+    <div class="container">
+        
+        <!-- MASTER MANAGEMENT CONSOLE (Appears globally when logged in) -->
+        <div id="globalAdminPanel" class="admin-panel">
+            <button class="btn-logout" onclick="logoutAdmin()">Secure Exit</button>
+            <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 5px;">⚙️ Management Console</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Welcome back, Owner. Use this terminal layout matrix to control staff configurations and store ranks globally.</p>
+            
+            <div class="admin-management-blocks">
+                <!-- BLOCK 1: Staff Modification Engine -->
+                <div class="sub-panel-box">
+                    <div>
+                        <h4 id="panelFormTitle" style="color:#fff; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; color: var(--accent-color);">Deploy New Staff</h4>
+                        <div class="admin-grid">
+                            <input type="text" id="staffName" class="admin-input" placeholder="Staff Username" />
+                            <input type="text" id="staffRank" class="admin-input" placeholder="Rank (e.g. Admin)" />
+                            <input type="text" id="staffColor" class="admin-input" placeholder="Rank Hex Color (e.g. #5865F2)" />
+                            <input type="text" id="staffImg" class="admin-input" placeholder="Avatar URL (Or upload below)" />
+                            
+                            <!-- Staff File Upload Selector -->
+                            <div class="file-upload-wrapper">
+                                <span class="file-upload-label" id="staffFileLabel">📂 Upload Image File...</span>
+                                <input type="file" id="staffFileInput" accept="image/*" onchange="processImageUpload(this, 'staffImg', 'staffFileLabel')" />
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button id="btnStaffSubmit" class="btn-admin" onclick="addStaffFromPanel()">Deploy Staff</button>
+                        <button id="btnCancelEdit" class="btn-admin" style="display:none; margin-top:8px; background:rgba(255,255,255,0.05); color:var(--text-muted); border:1px solid rgba(255,255,255,0.1);" onclick="abortStaffEditionState()">Cancel Selection</button>
+                    </div>
+                </div>
+
+                <!-- BLOCK 2: Store Rank Mod Engine -->
+                <div class="sub-panel-box">
+                    <div>
+                        <h4 id="storeFormTitle" style="color:#fff; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; color: var(--mc-green);">Create Server Rank</h4>
+                        <div class="admin-grid">
+                            <input type="text" id="rankName" class="admin-input" placeholder="Rank Title (e.g. VIP)" />
+                            <input type="number" id="rankPrice" class="admin-input" placeholder="Price in PHP (₱)" />
+                            <input type="text" id="rankColor" class="admin-input" placeholder="Hex Color Code (e.g. #ffcc00)" />
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button id="btnStoreSubmit" class="btn-admin" style="background: var(--mc-green); color:#000;" onclick="saveRankFromPanel()">Publish Product</button>
+                        <button id="btnCancelStoreEdit" class="btn-admin" style="display:none; margin-top:8px; background:rgba(255,255,255,0.05); color:var(--text-muted); border:1px solid rgba(255,255,255,0.1);" onclick="abortRankEditionState()">Cancel Selection</button>
+                    </div>
+                </div>
+
+                <!-- BLOCK 3: Self Information Mod System -->
+                <div class="sub-panel-box">
+                    <div>
+                        <h4 style="color:#fff; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; color: var(--vip-yellow);">Edit Self Info (Owner)</h4>
+                        <div class="admin-grid">
+                            <input type="text" id="selfName" class="admin-input" placeholder="Drosticcc" />
+                            <input type="text" id="selfRank" class="admin-input" placeholder="Founder & Owner" />
+                            <input type="text" id="selfColor" class="admin-input" placeholder="Rank Hex Color (e.g. #ffcc00)" />
+                            <input type="text" id="selfImg" class="admin-input" placeholder="Avatar URL (Or upload below)" />
+                            
+                            <!-- Owner Self File Upload Selector -->
+                            <div class="file-upload-wrapper">
+                                <span class="file-upload-label" id="selfFileLabel">📂 Upload Image File...</span>
+                                <input type="file" id="selfFileInput" accept="image/*" onchange="processImageUpload(this, 'selfImg', 'selfFileLabel')" />
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-admin" style="background:var(--vip-yellow); color:#000; margin-top: 10px;" onclick="updateOwnerProfileFromFields()">Commit Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: INFO MODULE -->
+        <div id="info" class="tab-content active">
+            <section class="ip-container">
+                <div class="ip-box java">
+                    <div class="status-badge"><div class="status-pulse"></div>ONLINE</div>
+                    <h3>Java Edition (PC)</h3>
+                    <div class="ip-label">Server IP Address</div>
+                    <div class="ip-code" onclick="copyText('lakesmp.shockbyte.pro')">lakesmp.shockbyte.pro</div>
+                </div>
+                
+                <div class="ip-box bedrock">
+                    <div class="status-badge"><div class="status-pulse"></div>ONLINE</div>
+                    <h3>Bedrock (Mobile/Console)</h3>
+                    <div class="ip-label">Server IP Address</div>
+                    <div class="ip-code" onclick="copyText('lakesmp.shockbyte.pro')">lakesmp.shockbyte.pro</div>
+                    <div class="ip-label" style="margin-top: 8px;">Port Number</div>
+                    <div class="ip-code" onclick="copyText('46214')">46214</div>
+                </div>
+            </section>
+
+            <div class="grid-2">
+                <main class="features-card">
+                    <h2>Why Choose Our Server?</h2>
+                    <div class="feature-item">
+                        <h4>🚀 99.9% Uptime & Lag-Free Performance</h4>
+                        <p>Hosted on premium, dedicated high-spec hardware to ensure smooth, low-ping gameplay for players all all around the world.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🤝 Friendly & Active Community</h4>
+                        <p>We pride ourselves on maintaining a welcoming, toxic-free environment. Whether you are a solo builder or a clan leader, you belong here.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚖️ Balanced Economy & Gameplay</h4>
+                        <p>Our custom plugins are meticulously tweaked to ensure everyone gets a fair, rewarding experience without pay-to-win mechanics.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💥 CPVP Server</h4>
+                        <p>Put your technical skills to the test! Fight competitive, fast-paced players utilizing modern crystal-PvP gamemodes.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚔️ SPVP Server</h4>
+                        <p>Prefer classic mechanics? Engage your rivals in strategic sword-PvP layouts built for completely balanced competitive play.</p>
+                    </div>
+                </main>
+
+                <aside class="sidebar-card">
+                    <div>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 15px;">Join the Discord</h2>
+                        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 24px;">Get real-time updates, participate in community polls, and chat with friends even when you are offline.</p>
+                        <a href="https://discord.gg/bKKbqN43bC" target="_blank" class="btn-discord">Join Our Community</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- SECTION 2: ABOUT THE SERVER MODULE TAB -->
+        <div id="about" class="tab-content">
+            <div class="about-card">
+                <h2>About LakeSMP</h2>
+                <p class="about-hero-text">Welcome to LakeSMP—the definitive hub for competitive vanilla mechanics, tactical PvP variants, and dedicated community building. Developed with stability and fair-play architectural balance at its root, our world gives players a platform to manifest their true multiplayer scale.</p>
+                
+                <div class="about-grid">
+                    <div class="feature-item">
+                        <h4>🗺️ An Unforgiving World</h4>
+                        <p>Our multiplayer ecosystem brings survival elements back into the spotlight. Explore pristine landscape generations engineered seamlessly to balance deep natural environments alongside massive engineered player cities.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚔️ Double Combat Dynamics</h4>
+                        <p>No matter what era of combat mechanics you support, you have a place at the table here. Seamlessly switch between tactical high-explosion Crystal PvP (CPVP) sectors or engage rivals in classic, skill-intensive Sword PvP arena frameworks.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🛡️ Architectural Framework</h4>
+                        <p>Behind the interface running your world is zero-compromise hardware engineering. LakeSMP operates via an custom high-frequency core process environment. Your end-to-end block modifications, updates, and interactions calculate instantly.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💎 Player Driven Direction</h4>
+                        <p>We do not operate via executive authority boards. Server balance passes, rule additions, structural updates, and feature integrations are deployed using open community voting panels managed right inside our server community channels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: VOTE MODULE TAB -->
+        <div id="vote" class="tab-content">
+            <div class="vote-card">
+                <h2>Vote for LakeSMP</h2>
+                <p class="about-hero-text">Voting for LakeSMP is a direct, zero-cost method to support our growing ecosystem. Every daily submit increases our position on global public lists, attracting a larger network of clean, competitive rivals to build against and challenge inside the arenas.</p>
+                
+                <div class="about-grid">
+                    <div class="feature-item">
+                        <h4>📈 Attract New Players</h4>
+                        <p>Higher positions on public directories bring fresh talent, active factions, and new duelists to both the CPVP and SPVP server clusters daily.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💎 Keep the Community Alive</h4>
+                        <p>A thriving server demands healthy player cycles. Your vote keeps the matchmaking fields active, text channels moving, and economy values balanced.</p>
+                    </div>
+                </div>
+
+                <a href="https://minecraft-mp.com/server/359221/vote/" target="_blank" class="btn-vote-link">Cast Your Vote Now</a>
+            </div>
+        </div>
+
+        <!-- SECTION 4: PREMIUM RANK SERVER WEB STORE TAB -->
+        <div id="store" class="tab-content">
+            <div class="store-tab-card">
+                <h2>Server Rank Store</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Support server infrastructure and acquire cosmetic tiered perks. All transactions are securely routed through our Discord module.</p>
+                
+                <!-- Live Dynamic Stores Box Container -->
+                <div id="storeGridContainer" class="store-grid">
+                    <!-- Dynamic client cards load here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: INTEGRATED DYNAMIC STAFF GRID TAB -->
+        <div id="staff" class="tab-content">
+            <div class="staff-tab-card">
+                <h2>Network Staff & Leadership</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">The dedicated team ensuring the platform stays completely stable, balanced, and running beautifully.</p>
+                
+                <div id="staffContainer" class="staff-showcase-grid">
+                    <!-- Protected Founder Node -->
+                    <div id="ownerGroupCard" class="avatar-group">
+                        <div class="admin-actions-container">
+                            <button class="action-sub-btn edit" onclick="focusSelfEditorCard()">Edit Self</button>
+                        </div>
+                        <img id="ownerAvatarEl" src="profile.png" alt="Owner Avatar" class="avatar" onerror="this.src='https://minotar.net/helm/MHF_Steve/100'" />
+                        <div class="avatar-info">
+                            <h4 id="ownerNameEl">Drosticcc</h4>
+                            <p id="ownerRankEl">Founder & Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PORTAL MODAL LOGIN OVERLAY FRAMEWORK (Accessible only via Ctrl + L) -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <h3>Staff Authentication</h3>
+            <p>Access control node verification protocol.</p>
+            <input type="text" id="loginUser" class="admin-input" placeholder="Account Identification ID" autocomplete="off" />
+            <input type="password" id="loginPass" class="admin-input" placeholder="Access Passphrase Key" autocomplete="off" />
+            <button class="btn-admin" style="width:100%; margin-bottom:12px;" onclick="validateCredentials()">Authorize Session</button>
+            <button class="btn-admin" style="width:100%; background: transparent; border:1px solid rgba(255,255,255,0.1); color: var(--text-muted);" onclick="toggleLoginModal(false)">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Hidden alert feedback element -->
+    <div id="copyAlert" class="toast">COPIED TO CLIPBOARD! ✔</div>
+
+    <footer>
+        <p>&copy; 2026 LakeSMP. Not affiliated with Mojang Studios or Microsoft Corp.</p>
+    </footer>
+
+    <!-- Script Layer Handling Local Caching and Dynamic UI Rendering -->
+    <script>
+    //<![CDATA[
+        // In-memory runtime persistence layers mirroring variables into localStorage
+        let dynamicStaff = JSON.parse(localStorage.getItem('lake_staff_cache')) || [];
+        
+        // Custom default rank structures configured purely in PHP (Peso) values
+        let dynamicRanks = JSON.parse(localStorage.getItem('lake_ranks_cache')) || [
+            { name: "VIP Tier Rank", price: 80, color: "#ffcc00" },
+            { name: "Elite Tier Rank", price: 200, color: "#ff3333" }
+        ];
+
+        let ownerProfile = JSON.parse(localStorage.getItem('lake_owner_profile')) || {
+            name: "Drosticcc",
+            rank: "Founder & Owner",
+            color: "#ffcc00",
+            img: "profile.png"
+        };
+
+        // Pointer monitoring active track modifications indices
+        let editingStaffIndex = -1;
+        let editingRankIndex = -1;
+
+        // Bootstrapping initialization execution routine
+        document.addEventListener('DOMContentLoaded', () => {
+            verifySavedSession();
+            applyOwnerProfileDOM();
+            renderStaffArray();
+            renderStoreRanks();
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if(event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("COPIED TO CLIPBOARD! ✔");
+            }).catch(err => console.error('Could not copy text: ', err));
+        }
+
+        function triggerPurchase() {
+            window.open("https://discord.gg/bKKbqN43bC", "_blank");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('copyAlert');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        /* HARDWARE-TO-BROWSER BASE64 LOCAL IMAGE UPLOADER ENGINE */
+        function processImageUpload(fileInput, targetInputId, labelId) {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            // Enforce basic protection safety thresholds (e.g., 5MB limit to keep LocalStorage healthy)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast("ERR: IMAGE TOO LARGE. MAX SIZE IS 5MB.");
+                fileInput.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result;
+                document.getElementById(targetInputId).value = base64Data;
+                document.getElementById(labelId).innerText = `✔ ${file.name} Loaded`;
+                showToast("IMAGE COMPRESSED & LOADED SUCCESSFULLY.");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* SECRET AUTHENTICATION SYSTEM KEYBIND HOOKS */
+        function toggleLoginModal(state) {
+            const overlay = document.getElementById('loginOverlay');
+            if(state) {
+                overlay.classList.add('open');
+                document.getElementById('loginUser').focus();
+            } else {
+                overlay.classList.remove('open');
+                document.getElementById('loginUser').value = '';
+                document.getElementById('loginPass').value = '';
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+                e.preventDefault();
+                toggleLoginModal(true);
+            }
+        });
+
+        function validateCredentials() {
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value;
+
+            if(u === "Drosticcc" && p === "09914478939") {
+                localStorage.setItem('lake_auth_token', 'session_verified_09923847');
+                document.body.classList.add('is-admin');
+                toggleLoginModal(false);
+                showToast("WELCOME BACK, OWNER. MANAGEMENT MATRIX ENGAGED. ✔");
+            } else {
+                showToast("ERR: INVALID SYSTEM ID CREDENTIAL ACCESS DENIED.");
+            }
+        }
+
+        function verifySavedSession() {
+            if(localStorage.getItem('lake_auth_token') === 'session_verified_09923847') {
+                document.body.classList.add('is-admin');
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('lake_auth_token');
+            document.body.classList.remove('is-admin');
+            abortStaffEditionState();
+            abortRankEditionState();
+            showToast("SESSION TERMINATED SAFELY. ACCESS LOCKED.");
+        }
+
+        /* OWNER PERSONAL PROFILE MANAGEMENT MODULE */
+        function applyOwnerProfileDOM() {
+            document.getElementById('ownerNameEl').innerText = ownerProfile.name;
+            
+            const rankEl = document.getElementById('ownerRankEl');
+            rankEl.innerText = ownerProfile.rank;
+            rankEl.style.color = ownerProfile.color || "var(--vip-yellow)";
+            
+            const avatarEl = document.getElementById('ownerAvatarEl');
+            if (ownerProfile.img && ownerProfile.img.trim() !== "") {
+                avatarEl.src = ownerProfile.img.trim();
+            } else {
+                avatarEl.src = `https://minotar.net/helm/${ownerProfile.name}/100`;
+            }
+
+            document.getElementById('selfName').value = ownerProfile.name;
+            document.getElementById('selfRank').value = ownerProfile.rank;
+            document.getElementById('selfColor').value = ownerProfile.color || "#ffcc00";
+            document.getElementById('selfImg').value = ownerProfile.img;
+        }
+
+        function focusSelfEditorCard() {
+            switchTab('staff');
+            document.getElementById('selfName').focus();
+            showToast("OWNER CONSOLE BOX TARGETED.");
+        }
+
+        function updateOwnerProfileFromFields() {
+            const nameVal = document.getElementById('selfName').value.trim();
+            const rankVal = document.getElementById('selfRank').value.trim();
+            let colorVal = document.getElementById('selfColor').value.trim();
+            const imgVal = document.getElementById('selfImg').value.trim();
+
+            if(!nameVal || !rankVal) {
+                showToast("ERR: OWNER MANIFEST PARAMS REQUIRED.");
+                return;
+            }
+
+            if(colorVal && !colorVal.startsWith('#')) colorVal = '#' + colorVal;
+            if(colorVal && !/^#[0-9A-F]{6}$/i.test(colorVal)) colorVal = "#ffcc00";
+
+            ownerProfile.name = nameVal;
+            ownerProfile.rank = rankVal;
+            ownerProfile.color = colorVal || "#ffcc00";
+            ownerProfile.img = imgVal;
+
+            localStorage.setItem('lake_owner_profile', JSON.stringify(ownerProfile));
+            applyOwnerProfileDOM();
+            
+            // Clean up file element
+            document.getElementById('selfFileInput').value = "";
+            document.getElementById('selfFileLabel').innerText = "📂 Upload Image File...";
+            
+            showToast("PERSONAL CARD COMPONENT CONFIGURED. ✔");
+        }
+
+        /* DYNAMIC STORE RANK ENGINE PIPELINES (PESO VALUE ORIENTED) */
+        function renderStoreRanks() {
+            const gridContainer = document.getElementById('storeGridContainer');
+            gridContainer.innerHTML = '';
+
+            dynamicRanks.forEach((rank, index) => {
+                const card = document.createElement('div');
+                card.className = 'store-card';
+                card.style.borderTop = `6px solid ${rank.color}`;
+
+                card.innerHTML = `
+                    <div class="admin-actions-container" style="margin-bottom: 15px; margin-top: 0;">
+                        <button class="action-sub-btn edit" onclick="initiateRankEditMode(${index})">Edit Rank</button>
+                        <button class="action-sub-btn delete" onclick="purgeRankRecord(${index})">Remove Rank</button>
+                    </div>
+                    <div>
+                        <span class="rank-badge" style="background: ${rank.color}1A; color: ${rank.color};">${rank.name}</span>
+                        <div class="price-tag">
+                            <span class="price-amount">₱${Number(rank.price).toFixed(2)}</span>
+                            <span class="price-currency">PHP Currency Node</span>
+                        </div>
+                    </div>
+                    <button class="btn-buy" style="background: ${rank.color}; color: ${getContrastYIQ(rank.color)};" onclick="triggerPurchase()">Acquire Rank</button>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function saveRankFromPanel() {
+            const nameIn = document.getElementById('rankName').value.trim();
+            const priceIn = document.getElementById('rankPrice').value.trim();
+            let colorIn = document.getElementById('rankColor').value.trim();
+
+            if(!nameIn || !priceIn) {
+                showToast("ERR: DISPLAY TITLES & PESO VALUES REQUIRED.");
+                return;
+            }
+
+            if(!colorIn.startsWith('#')) colorIn = '#' + colorIn;
+            if(!/^#[0-9A-F]{6}$/i.test(colorIn)) colorIn = "#5865F2";
+
+            if(editingRankIndex > -1) {
+                dynamicRanks[editingRankIndex] = { name: nameIn, price: parseFloat(priceIn), color: colorIn };
+                showToast(`STORE RECORD MODIFIED: ${nameIn}. ✔`);
+                abortRankEditionState();
+            } else {
+                dynamicRanks.push({ name: nameIn, price: parseFloat(priceIn), color: colorIn });
+                showToast(`NEW RANK PUBLISHED: ${nameIn}. ✔`);
+            }
+
+            localStorage.setItem('lake_ranks_cache', JSON.stringify(dynamicRanks));
+            renderStoreRanks();
+            clearRankFormInputs();
+        }
+
+        function initiateRankEditMode(index) {
+            switchTab('store');
+            editingRankIndex = index;
+            const rank = dynamicRanks[index];
+
+            document.getElementById('storeFormTitle').innerText = `Modify Rank: ${rank.name}`;
+            document.getElementById('btnStoreSubmit').innerText = "Apply Changes";
+            document.getElementById('btnCancelStoreEdit').style.display = "block";
+
+            document.getElementById('rankName').value = rank.name;
+            document.getElementById('rankPrice').value = rank.price;
+            document.getElementById('rankColor').value = rank.color;
+            document.getElementById('rankName').focus();
+        }
+
+        function abortRankEditionState() {
+            editingRankIndex = -1;
+            document.getElementById('storeFormTitle').innerText = "Create Server Rank";
+            document.getElementById('btnStoreSubmit').innerText = "Publish Product";
+            document.getElementById('btnCancelStoreEdit').style.display = "none";
+            clearRankFormInputs();
+        }
+
+        function clearRankFormInputs() {
+            document.getElementById('rankName').value = '';
+            document.getElementById('rankPrice').value = '';
+            document.getElementById('rankColor').value = '';
+        }
+
+        function purgeRankRecord(index) {
+            if(editingRankIndex === index) abortRankEditionState();
+            dynamicRanks.splice(index, 1);
+            localStorage.setItem('lake_ranks_cache', JSON.stringify(dynamicRanks));
+            renderStoreRanks();
+            showToast("STORE CARD DISMISSED PERMANENTLY.");
+        }
+
+        function getContrastYIQ(hexcolor){
+            hexcolor = hexcolor.replace("#", "");
+            var r = parseInt(hexcolor.substr(0,2),16);
+            var g = parseInt(hexcolor.substr(2,2),16);
+            var b = parseInt(hexcolor.substr(4,2),16);
+            var yiq = ((r*299)+(g*587)+(b*114))/1000;
+            return (yiq >= 128) ? '#000000' : '#ffffff';
+        }
+
+        /* STAFF TEAM CONTEXT SCHEMATICS MODULE LAYOUT ENGINE */
+        function renderStaffArray() {
+            const container = document.getElementById('staffContainer');
+            const baseOwner = document.getElementById('ownerGroupCard');
+            container.innerHTML = '';
+            container.appendChild(baseOwner);
+
+            dynamicStaff.forEach((member, index) => {
+                const item = document.createElement('div');
+                item.className = 'avatar-group';
+                
+                const srcImg = (member.img && member.img.trim() !== "") ? member.img.trim() : `https://minotar.net/helm/${member.name}/100`;
+                const rankColor = member.color || "var(--accent-color)";
+
+                item.innerHTML = `
+                    <div class="admin-actions-container">
+                        <button class="action-sub-btn edit" onclick="initiateStaffEditMode(${index})">Edit Info</button>
+                        <button class="action-sub-btn delete" onclick="purgeStaffRecord(${index})">Dismiss Staff</button>
+                    </div>
+                    <img src="${srcImg}" alt="${member.name} Avatar" class="avatar" onerror="this.src='https://minotar.net/helm/MHF_Steve/100'" />
+                    <div class="avatar-info">
+                        <h4>${member.name}</h4>
+                        <p style="color: ${rankColor};">${member.rank}</p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function addStaffFromPanel() {
+            const nameIn = document.getElementById('staffName').value.trim();
+            const rankIn = document.getElementById('staffRank').value.trim();
+            let colorIn = document.getElementById('staffColor').value.trim();
+            const imgIn = document.getElementById('staffImg').value.trim();
+
+            if(!nameIn || !rankIn) {
+                showToast("ERR: SYSTEM REQUIRES USERNAME AND SPECIFIED RANK HOOKS.");
+                return;
+            }
+
+            if(colorIn && !colorIn.startsWith('#')) colorIn = '#' + colorIn;
+            if(colorIn && !/^#[0-9A-F]{6}$/i.test(colorIn)) colorIn = "#5865F2";
+
+            if(editingStaffIndex > -1) {
+                dynamicStaff[editingStaffIndex] = { name: nameIn, rank: rankIn, color: colorIn || "#5865F2", img: imgIn };
+                showToast(`STAFF PROFILE MUTATED: ${nameIn}.`);
+                abortStaffEditionState();
+            } else {
+                dynamicStaff.push({ name: nameIn, rank: rankIn, color: colorIn || "#5865F2", img: imgIn });
+                showToast(`STAFF DEPLOYED: ${nameIn} ENGAGED.`);
+            }
+
+            localStorage.setItem('lake_staff_cache', JSON.stringify(dynamicStaff));
+            renderStaffArray();
+            clearStaffFormInputs();
+        }
+
+        function initiateStaffEditMode(index) {
+            switchTab('staff');
+            editingStaffIndex = index;
+            const targetData = dynamicStaff[index];
+
+            document.getElementById('panelFormTitle').innerText = `Modify Staff: ${targetData.name}`;
+            document.getElementById('btnStaffSubmit').innerText = "Save Adjustments";
+            document.getElementById('btnCancelEdit').style.display = "block";
+
+            document.getElementById('staffName').value = targetData.name;
+            document.getElementById('staffRank').value = targetData.rank;
+            document.getElementById('staffColor').value = targetData.color || "#5865F2";
+            document.getElementById('staffImg').value = targetData.img;
+            document.getElementById('staffName').focus();
+        }
+
+        function abortStaffEditionState() {
+            editingStaffIndex = -1;
+            document.getElementById('panelFormTitle').innerText = "Deploy New Staff";
+            document.getElementById('btnStaffSubmit').innerText = "Deploy Staff";
+            document.getElementById('btnCancelEdit').style.display = "none";
+            clearStaffFormInputs();
+        }
+
+        function clearStaffFormInputs() {
+            document.getElementById('staffName').value = '';
+            document.getElementById('staffRank').value = '';
+            document.getElementById('staffColor').value = '';
+            document.getElementById('staffImg').value = '';
+            document.getElementById('staffFileInput').value = '';
+            document.getElementById('staffFileLabel').innerText = "📂 Upload Image File...";
+        }
+
+        function purgeStaffRecord(targetIdx) {
+            if(editingStaffIndex === targetIdx) abortStaffEditionState();
+            dynamicStaff.splice(targetIdx, 1);
+            localStorage.setItem('lake_staff_cache', JSON.stringify(dynamicStaff));
+            renderStaffArray();
+            showToast("STAFF FIELD TERMINATED.");
+        }
+    //]]>
+    </script>
+
+</body>
+</html>
